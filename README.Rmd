@@ -14,7 +14,6 @@ The package can be installed from GitHub using:
 remotes::install_github("Jiaxing-Ye/heartDiseasePredictor")
 ```
 
-
 ## Required input
 
 The input data frame must contain the following columns:
