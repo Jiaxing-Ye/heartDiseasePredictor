@@ -14,6 +14,17 @@ The package can be installed from GitHub using:
 remotes::install_github("Jiaxing-Ye/heartDiseasePredictor")
 ```
 
+## Model performance
+
+The trained random forest model was evaluated on the held-out test set.
+
+| Metric            | Value |
+|-------------------|------:|
+| Accuracy          | 0.831 |
+| Balanced accuracy | 0.833 |
+| AUROC             | 0.902 |
+| AUPRC             | 0.907 |
+
 ## Required input
 
 The input data frame must contain the following columns:
