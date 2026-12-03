@@ -68,8 +68,6 @@ predict_heart_disease(example_data)
     ## [1] No
     ## Levels: Yes No
 
-The function returns a factor containing the predicted heart disease
-class.
+The function returns a factor containing the predicted heart disease class.
 
-This package was developed for educational purposes and is not intended
-for clinical diagnosis.
+This package demonstrates the use of the trained model and is not intended for clinical diagnosis.
