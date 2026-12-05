@@ -20,7 +20,7 @@ The trained random forest model was evaluated on the held-out test set.
 
 | Metric            | Value |
 |-------------------|------:|
-| Accuracy          | 0.831 |
+| Accuracy          | 0.836 |
 | Balanced accuracy | 0.833 |
 | AUROC             | 0.902 |
 | AUPRC             | 0.907 |
@@ -68,6 +68,8 @@ predict_heart_disease(example_data)
     ## [1] No
     ## Levels: Yes No
 
-The function returns a factor containing the predicted heart disease class.
+The function returns a factor containing the predicted heart disease
+class.
 
-This package demonstrates the use of the trained model and is not intended for clinical diagnosis.
+This package was developed for educational purposes and is not intended
+for clinical diagnosis.
