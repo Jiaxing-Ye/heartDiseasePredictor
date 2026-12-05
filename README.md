@@ -48,24 +48,18 @@ The input data frame must contain the following columns:
 ``` r
 library(heartDiseasePredictor)
 
-example_data <- data.frame(
-  Age = 40,
-  Sex = "M",
-  ChestPainType = "ATA",
-  RestingBP = 140,
-  Cholesterol = 289,
-  FastingBS = "No",
-  RestingECG = "Normal",
-  MaxHR = 172,
-  ExerciseAngina = "N",
-  Oldpeak = 0,
-  ST_Slope = "Up"
+example_file <- system.file(
+  "extdata",
+  "example_input.csv",
+  package = "heartDiseasePredictor"
 )
+
+example_data <- read.csv(example_file)
 
 predict_heart_disease(example_data)
 ```
 
-    ## [1] No
+    ## [1] No  No  No  Yes No 
     ## Levels: Yes No
 
 The function returns a factor containing the predicted heart disease

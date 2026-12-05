@@ -60,6 +60,10 @@ predict_heart_disease <- function(new_data) {
 
   new_data <- new_data[, required_columns, drop = FALSE]
 
+  new_data$FastingBS <- as.character(new_data$FastingBS)
+  new_data$FastingBS[new_data$FastingBS == "0"] <- "No"
+  new_data$FastingBS[new_data$FastingBS == "1"] <- "Yes"
+
   factor_columns <- names(rf_model$xlevels)
 
   for (column in factor_columns) {
