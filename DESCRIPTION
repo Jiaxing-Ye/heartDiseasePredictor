@@ -1,6 +1,6 @@
 Package: heartDiseasePredictor
 Title: Predict Heart Disease Using a Random Forest Model
-Version: 0.0.0.9000
+Version: 0.0.0.9001
 Authors@R: person("Jiaxing", "Ye", email = "Jiaxing.Ye24@student.xjtlu.edu.cn", role = c("aut", "cre"))
 Description: Predicts heart disease status from eleven clinical input features using a trained random forest model.
 License: MIT + file LICENSE
