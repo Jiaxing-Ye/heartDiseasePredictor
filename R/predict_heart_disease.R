@@ -3,7 +3,11 @@
 #' Predicts whether patients have heart disease using the trained
 #' random forest model.
 #'
-#' @param new_data A data frame containing the 11 required input features.
+#' @param new_data A data frame containing the following 11 columns:
+#' `Age`, `Sex`, `ChestPainType`, `RestingBP`, `Cholesterol`,
+#' `FastingBS`, `RestingECG`, `MaxHR`, `ExerciseAngina`,
+#' `Oldpeak`, and `ST_Slope`.
+#' Categorical values must follow the levels described in the package README.
 #'
 #' @return A factor vector containing the predicted classes: `"Yes"` or `"No"`.
 #'

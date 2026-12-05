@@ -7,7 +7,11 @@
 predict_heart_disease(new_data)
 }
 \arguments{
-\item{new_data}{A data frame containing the 11 required input features.}
+\item{new_data}{A data frame containing the following 11 columns:
+\code{Age}, \code{Sex}, \code{ChestPainType}, \code{RestingBP}, \code{Cholesterol},
+\code{FastingBS}, \code{RestingECG}, \code{MaxHR}, \code{ExerciseAngina},
+\code{Oldpeak}, and \code{ST_Slope}.
+Categorical values must follow the levels described in the package README.}
 }
 \value{
 A factor vector containing the predicted classes: \code{"Yes"} or \code{"No"}.
