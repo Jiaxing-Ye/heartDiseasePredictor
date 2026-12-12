@@ -14,7 +14,10 @@ predict_heart_disease(new_data)
 Categorical values must follow the levels described in the package README.}
 }
 \value{
-A factor vector containing the predicted classes: \code{"Yes"} or \code{"No"}.
+A factor vector containing the predicted classes: \code{"Yes"} or \code{"No"},
+with one element per row of \code{new_data}. An error is raised if any required
+value is missing or outside the accepted levels, so that predictions always
+stay aligned with the input rows.
 }
 \description{
 Predicts whether patients have heart disease using the trained

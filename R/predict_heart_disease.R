@@ -9,7 +9,10 @@
 #' `Oldpeak`, and `ST_Slope`.
 #' Categorical values must follow the levels described in the package README.
 #'
-#' @return A factor vector containing the predicted classes: `"Yes"` or `"No"`.
+#' @return A factor vector containing the predicted classes: `"Yes"` or `"No"`,
+#'   with one element per row of `new_data`. An error is raised if any required
+#'   value is missing or outside the accepted levels, so that predictions always
+#'   stay aligned with the input rows.
 #'
 #' @examples
 #' example_data <- data.frame(
@@ -64,6 +67,14 @@ predict_heart_disease <- function(new_data) {
 
   new_data <- new_data[, required_columns, drop = FALSE]
 
+  new_data$RestingBP[
+    is.na(new_data$RestingBP) | new_data$RestingBP == 0
+  ] <- rf_model$preProcess$median[["RestingBP"]]
+
+  new_data$Cholesterol[
+    is.na(new_data$Cholesterol) | new_data$Cholesterol == 0
+  ] <- rf_model$preProcess$median[["Cholesterol"]]
+
   new_data$FastingBS <- as.character(new_data$FastingBS)
   new_data$FastingBS[new_data$FastingBS == "0"] <- "No"
   new_data$FastingBS[new_data$FastingBS == "1"] <- "Yes"
@@ -81,5 +92,27 @@ predict_heart_disease <- function(new_data) {
     stop("One or more categorical variables contain invalid values.")
   }
 
-  stats::predict(rf_model, newdata = new_data)
+  numeric_columns <- c("Age", "RestingBP", "Cholesterol", "MaxHR", "Oldpeak")
+
+  if (anyNA(new_data[, numeric_columns])) {
+    bad_rows <- which(!stats::complete.cases(new_data[, numeric_columns]))
+    stop(
+      "Numeric columns contain missing values in row(s): ",
+      paste(utils::head(bad_rows, 5), collapse = ", "),
+      ". Please impute these values before calling the function.",
+      call. = FALSE
+    )
+  }
+
+  predictions <- stats::predict(rf_model, newdata = new_data)
+
+  if (length(predictions) != nrow(new_data)) {
+    stop(
+      "Internal error: the number of predictions (", length(predictions),
+      ") does not match the number of input rows (", nrow(new_data), ").",
+      call. = FALSE
+    )
+  }
+
+  predictions
 }
