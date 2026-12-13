@@ -104,7 +104,19 @@ predict_heart_disease <- function(new_data) {
     )
   }
 
-  predictions <- stats::predict(rf_model, newdata = new_data)
+  probabilities <- stats::predict(
+    rf_model,
+    newdata = new_data,
+    type = "prob"
+  )[, "Yes"]
+
+  # Labels come from a fixed threshold rather than the majority vote, because
+  # randomForest breaks an exact tie at random and the label would then vary
+  # between runs. Ties (probability exactly 0.5) are assigned to "Yes".
+  predictions <- factor(
+    ifelse(probabilities >= 0.5, "Yes", "No"),
+    levels = c("Yes", "No")
+  )
 
   if (length(predictions) != nrow(new_data)) {
     stop(

@@ -11,6 +11,8 @@ Depends:
 Imports: 
     caret,
     randomForest
+Author: Jiaxing Ye [aut, cre]
+Maintainer: Jiaxing Ye <Jiaxing.Ye24@student.xjtlu.edu.cn>
 Config/roxygen2/version: 8.1.2
 URL: https://github.com/Jiaxing-Ye/heartDiseasePredictor
 BugReports: https://github.com/Jiaxing-Ye/heartDiseasePredictor/issues
